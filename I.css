@@ -1,0 +1,98 @@
+/* BASE */
+* { box-sizing: border-box; }
+:root{
+  --bg0:#030712; --bg1:#0b1226; --bg2:#0f1b3d;
+  --c1:#60a5fa; --c2:#22d3ee; --c3:#0ea5e9;
+  --muted:#93a4c1; --glass:rgba(255,255,255,.06);
+}
+html,body{ height:100%; }
+body{
+  margin:0; color:#e8efff; background: radial-gradient(1200px 800px at 20% -10%, #0b1b35 0%, transparent 60%),
+              radial-gradient(1000px 600px at 80% 20%, #03112a 0%, transparent 60%),
+              linear-gradient(180deg, var(--bg0), var(--bg1) 50%, var(--bg2));
+  font: 16px/1.6 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+/* NAV */
+.nav{
+  position: sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px; backdrop-filter:saturate(140%) blur(10px);
+  background:linear-gradient(180deg, rgba(3,7,18,.8), rgba(3,7,18,.2));
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.brand{ font-weight:800; letter-spacing:.5px; }
+.brand span{ color:var(--c2); }
+.nav a{
+  color:#cfe6ff; text-decoration:none; margin-left:18px; font-weight:600; opacity:.85;
+}
+.nav a:hover{ opacity:1; }
+.nav .cta{
+  padding:8px 14px; border-radius:10px; background:linear-gradient(90deg,var(--c3),var(--c2));
+  color:#00131f; box-shadow:0 0 24px rgba(34,211,238,.25); border:1px solid rgba(255,255,255,.08);
+}
+
+/* HERO */
+.hero{ position:relative; min-height:78vh; display:grid; place-items:center; text-align:center; padding:80px 20px; }
+.hero-inner h1{ margin:0 0 10px; font-size:clamp(36px,6vw,64px); letter-spacing:.5px; }
+.hero .lead{ color:var(--muted); margin-bottom:18px; }
+.hero-tags{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:28px; }
+.hero-tags span{
+  border:1px solid rgba(255,255,255,.09); padding:6px 10px; border-radius:999px; background:var(--glass);
+  color:#cde8ff; font-size:14px;
+}
+.primary-btn{
+  display:inline-block; padding:12px 18px; border-radius:12px; font-weight:800;
+  background:linear-gradient(90deg,var(--c1),var(--c2)); color:#00131f; text-decoration:none;
+  border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 40px rgba(34,211,238,.25);
+}
+
+/* SECTIONS */
+.section{ padding:72px 22px; max-width:1200px; margin:0 auto; }
+.section h2{ font-size:clamp(24px,3.4vw,34px); margin:0 0 26px; color:#d9ecff; }
+
+/* PROJECTS */
+.grid{
+  display:grid; gap:22px;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.02), 0 10px 40px rgba(0,0,0,.25);
+  transform-style:preserve-3d; will-change:transform;
+}
+.card h3{ margin:0 0 6px; }
+.card p{ color:#b8c7e6; margin:0 0 14px; }
+.meta{ display:flex; gap:8px; flex-wrap:wrap; }
+.meta span{ font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.06); color:#bfe8ff; }
+
+/* SKILLS */
+.skills-row{ display:flex; gap:10px; flex-wrap:wrap; }
+.skill{
+  padding:10px 14px; border-radius:10px; background:var(--glass);
+  border:1px solid rgba(255,255,255,.08); color:#cfe4ff; font-weight:600;
+}
+
+/* ABOUT */
+.about-inner{ display:grid; gap:14px; grid-template-columns:1.2fr; max-width:900px; }
+.bullets{ margin:8px 0 0; padding-left:18px; color:#c2d3f6; }
+.bullets li{ margin:6px 0; }
+
+/* CONTACT */
+.contact form{ display:flex; flex-direction:column; gap:14px; max-width:700px; }
+.contact .row{ display:grid; gap:14px; grid-template-columns:1fr 1fr; }
+.contact input, .contact textarea{
+  background:#101a33; border:1px solid rgba(255,255,255,.08); border-radius:12px; color:#e8efff; padding:12px 14px;
+}
+#formStatus{ min-height:22px; color:#86e7ff; }
+
+/* FOOTER */
+.footer{ padding:40px 22px; text-align:center; color:#9fb5d8; border-top:1px solid rgba(255,255,255,.06); background:rgba(3,7,18,.35); }
+
+/* BACKGROUND LAYERS */
+#gridCanvas{ position:fixed; inset:0; z-index:-2; }
+#shapesLayer{ position:fixed; inset:0; z-index:-1; pointer-events:none; }
+#wires{ position:fixed; inset:0; z-index:-1; opacity:.7; mix-blend-mode:screen; }
+
